@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pedro Barbosa | Engenharia com IA, Jogos e Sistemas</title>
+<meta name="description" content="Portfólio de Pedro Augusto Barbosa Oliveira, estudante de Engenharia de Software na Unijorge: engenharia reversa e modding de jogos, desenvolvimento de jogos, aplicativos, sites e agentes de automação.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --roxo:#820AD1;
+    --roxo-claro:#A64DFF;
+    --roxo-neon:#C77DFF;
+    --fundo:#0D0716;
+    --fundo-2:#160C24;
+    --card:#1C1030;
+    --borda:#33204F;
+    --texto:#F2ECFA;
+    --suave:#B3A5C9;
+    --verde:#3DF5A6;
+    --raio:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Space Grotesk',system-ui,sans-serif;
+    background:var(--fundo);
+    color:var(--texto);
+    line-height:1.6;
+    background-image:
+      radial-gradient(circle at 15% 0%, rgba(130,10,209,.35), transparent 45%),
+      linear-gradient(rgba(130,10,209,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(130,10,209,.06) 1px, transparent 1px);
+    background-size:auto, 32px 32px, 32px 32px;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .pixel{font-family:'Press Start 2P',monospace;letter-spacing:.5px}
+  .mono{font-family:'JetBrains Mono',monospace}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:10;background:rgba(13,7,22,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--borda)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-size:12px;color:var(--roxo-neon)}
+  .logo span{color:var(--texto)}
+  .links{display:flex;gap:28px;font-size:15px;color:var(--suave)}
+  .links a:hover{color:var(--texto)}
+
+  /* HERO */
+  .hero{padding:96px 0 72px}
+  .hero .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:center}
+  .tag{display:inline-block;font-size:10px;color:var(--verde);border:1px solid rgba(61,245,166,.4);padding:8px 12px;border-radius:6px;margin-bottom:24px}
+  h1{font-size:clamp(36px,5vw,58px);line-height:1.08;font-weight:700;margin-bottom:20px}
+  h1 em{font-style:normal;color:var(--roxo-neon)}
+  .hero p{font-size:19px;color:var(--suave);max-width:560px;margin-bottom:32px}
+  .ctas{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:999px;font-weight:700;font-size:15px;transition:transform .15s, box-shadow .15s}
+  .btn-primario{background:var(--roxo);color:#fff;box-shadow:0 0 0 0 rgba(130,10,209,.6)}
+  .btn-primario:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(130,10,209,.55)}
+  .btn-sec{border:1px solid var(--borda);color:var(--texto)}
+  .btn-sec:hover{border-color:var(--roxo-claro)}
+
+  .hud{background:linear-gradient(160deg,var(--card),var(--fundo-2));border:1px solid var(--borda);border-radius:var(--raio);padding:28px;position:relative;box-shadow:0 0 60px rgba(130,10,209,.18)}
+  .hud::before{content:"";position:absolute;inset:-1px;border-radius:var(--raio);padding:1px;background:linear-gradient(140deg,var(--roxo-neon),transparent 40%,transparent 60%,var(--roxo));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+  .hud-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+  .hud-top .pixel{font-size:10px;color:var(--suave)}
+  .online{font-size:12px;color:var(--verde)}
+  .online::before{content:"● "}
+  .stat{margin-bottom:16px}
+  .stat-head{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}
+  .stat-head span:last-child{color:var(--suave)}
+  .barra{height:8px;background:#2A1A40;border-radius:4px;overflow:hidden}
+  .barra i{display:block;height:100%;background:linear-gradient(90deg,var(--roxo),var(--roxo-neon));border-radius:4px}
+  .hud-info{margin-top:22px;padding-top:18px;border-top:1px dashed var(--borda);display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:13px}
+  .hud-info b{display:block;font-size:10px;color:var(--suave);font-weight:400;margin-bottom:4px}
+
+  /* SECTIONS */
+  section{padding:72px 0}
+  .sec-head{margin-bottom:36px}
+  .sec-head .pixel{font-size:11px;color:var(--roxo-neon);display:block;margin-bottom:14px}
+  h2{font-size:clamp(28px,3.5vw,38px);line-height:1.15}
+  .sec-head p{color:var(--suave);margin-top:10px;max-width:620px}
+
+  /* PROJECTS */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:var(--card);border:1px solid var(--borda);border-radius:var(--raio);padding:24px;display:flex;flex-direction:column;transition:transform .2s,border-color .2s,box-shadow .2s}
+  .card:hover{transform:translateY(-4px);border-color:var(--roxo-claro);box-shadow:0 12px 36px rgba(130,10,209,.25)}
+  .card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px}
+  .icone{width:44px;height:44px;border-radius:10px;background:rgba(130,10,209,.18);display:grid;place-items:center;font-size:22px}
+  .modo{font-size:9px;padding:6px 8px;border-radius:5px;background:#2A1A40;color:var(--suave)}
+  .modo.solo{color:var(--verde)}
+  .card .cat{font-size:12px;color:var(--roxo-neon);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:6px}
+  .card h3{font-size:21px;margin-bottom:10px}
+  .card p{color:var(--suave);font-size:15px;flex:1;margin-bottom:18px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+  .chip{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--borda);color:var(--texto)}
+  .card .link{font-size:14px;font-weight:700;color:var(--roxo-neon)}
+  .card .link:hover{text-decoration:underline}
+
+  /* EXPERIENCE */
+  .timeline{border-left:2px solid var(--borda);margin-left:8px}
+  .item{position:relative;padding:0 0 36px 32px}
+  .item::before{content:"";position:absolute;left:-9px;top:6px;width:16px;height:16px;background:var(--roxo);border:3px solid var(--fundo);border-radius:4px;box-shadow:0 0 14px var(--roxo)}
+  .item .quando{font-size:13px;color:var(--suave)}
+  .item h3{font-size:20px;margin:4px 0 6px}
+  .item h3 span{color:var(--roxo-neon);font-weight:500}
+  .item p{color:var(--suave);max-width:720px}
+
+  /* STACK */
+  .stack{display:flex;flex-wrap:wrap;gap:12px}
+  .stack .chip{font-size:14px;padding:10px 16px;background:var(--card)}
+
+  /* CONTACT */
+  .contato{background:linear-gradient(135deg,var(--roxo),#5A0896);border-radius:20px;padding:56px 40px;text-align:center}
+  .contato h2{margin-bottom:12px}
+  .contato p{color:#E9DBFA;margin-bottom:28px}
+  .contato .btn-sec{border-color:rgba(255,255,255,.4)}
+  .contato .ctas{justify-content:center}
+  .contato .btn-primario{background:#fff;color:var(--roxo)}
+
+  footer{padding:36px 0;text-align:center;color:var(--suave);font-size:13px}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr}
+    .grid{grid-template-columns:1fr 1fr}
+    .links{display:none}
+  }
+  @media (max-width:600px){
+    .grid{grid-template-columns:1fr}
+    .hero{padding:64px 0 48px}
+    .contato{padding:40px 22px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo pixel">BARBOSA<span>.dev</span></a>
+    <div class="links">
+      <a href="#projetos">Projetos</a>
+      <a href="#experiencia">Experiência</a>
+      <a href="#stack">Stack</a>
+      <a href="#contato">Contato</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="tag pixel">&gt; PLAYER 1 READY</span>
+      <h1>Engenharia reversa, <em>jogos</em> e sistemas que funcionam.</h1>
+      <p>Estudante de Engenharia de Software na Unijorge, com foco em engenharia com IA (Claude, Gemini e ChatGPT). Desenvolvo jogos, aplicativos e sites, e faço modding de jogos com assets próprios.</p>
+      <div class="ctas">
+        <a href="#projetos" class="btn btn-primario">Ver projetos →</a>
+        <a href="https://github.com/Barbosapro98" target="_blank" rel="noopener" class="btn btn-sec">GitHub</a>
+      </div>
+    </div>
+
+    <aside class="hud" aria-label="Resumo do perfil">
+      <div class="hud-top">
+        <span class="pixel">STATUS</span>
+        <span class="online mono">online</span>
+      </div>
+      <div class="stat">
+        <div class="stat-head"><span>Engenharia reversa &amp; modding</span><span class="mono">3 mods</span></div>
+        <div class="barra"><i style="width:90%"></i></div>
+      </div>
+      <div class="stat">
+        <div class="stat-head"><span>Engenharia com IA</span><span class="mono">Claude · Gemini · GPT</span></div>
+        <div class="barra"><i style="width:75%"></i></div>
+      </div>
+      <div class="stat">
+        <div class="stat-head"><span>Sites &amp; sistemas</span><span class="mono">em produção</span></div>
+        <div class="barra"><i style="width:80%"></i></div>
+      </div>
+      <div class="stat">
+        <div class="stat-head"><span>Agentes &amp; automação</span><span class="mono">OpenBot</span></div>
+        <div class="barra"><i style="width:70%"></i></div>
+      </div>
+      <div class="hud-info">
+        <div><b class="pixel">GUILDA</b>Unijorge</div>
+        <div><b class="pixel">CLASSE</b>Reverse Engineer / Dev</div>
+      </div>
+    </aside>
+  </div>
+</header>
+
+<section id="projetos">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="pixel">// 01 PROJETOS</span>
+      <h2>O que eu construí</h2>
+      <p>Mods com vídeo, aplicativos, sites e agentes: o que eu fiz em cada um.</p>
+    </div>
+
+    <div class="grid">
+      <article class="card">
+        <div class="card-top"><div class="icone">🛡️</div><span class="modo solo pixel">SOLO</span></div>
+        <div class="cat">Modding · Engenharia reversa</div>
+        <h3>Ready or Not</h3>
+        <p>Mod que faz o jogo reagir a cada escolha do jogador, com assets próprios modelados no Blender e lógica em Lua.</p>
+        <div class="chips"><span class="chip">Engenharia reversa</span><span class="chip">Lua</span><span class="chip">Blender</span></div>
+        <a class="link" href="https://youtu.be/ofqdoJtdiBM" target="_blank" rel="noopener">▶ Ver vídeo</a>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><div class="icone">🧟</div><span class="modo solo pixel">SOLO</span></div>
+        <div class="cat">Modding · Engenharia reversa</div>
+        <h3>Left 4 Dead 2 + Bodycam</h3>
+        <p>Mod com câmera estilo bodycam e assets próprios recompilados, criados do zero no Blender.</p>
+        <div class="chips"><span class="chip">Engenharia reversa</span><span class="chip">Lua</span><span class="chip">Blender</span></div>
+        <a class="link" href="https://youtu.be/xuJ_LlQI3BY" target="_blank" rel="noopener">▶ Ver vídeo</a>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><div class="icone">⚔️</div><span class="modo solo pixel">SOLO</span></div>
+        <div class="cat">Modding · Engenharia reversa</div>
+        <h3>Mortal Shell 2</h3>
+        <p>Mod de personagem com modelo próprio, modelado no Blender e integrado ao jogo.</p>
+        <div class="chips"><span class="chip">Modding</span><span class="chip">Blender</span></div>
+        <a class="link" href="https://youtu.be/9tP1YWj6NwU" target="_blank" rel="noopener">▶ Ver vídeo</a>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><div class="icone">💸</div><span class="modo pixel">EQUIPE</span></div>
+        <div class="cat">Aplicativo · Faculdade</div>
+        <h3>Finanças IA</h3>
+        <p>Aplicativo da faculdade feito em equipe. Minha parte: a IA nativa que gerencia as finanças do usuário e sugere compras.</p>
+        <div class="chips"><span class="chip">IA nativa</span><span class="chip">Mobile</span><span class="chip">Trabalho em equipe</span></div>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><div class="icone">🌊</div><span class="modo pixel">EM PRODUÇÃO</span></div>
+        <div class="cat">Sites &amp; sistemas</div>
+        <h3>Waves Estúdio 3D</h3>
+        <p>Loja online de um estúdio de impressão 3D: landing page responsiva, catálogo com preços, carrinho de compras e páginas de produto individuais.</p>
+        <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">E-commerce</span></div>
+        <a class="link" href="https://github.com/BarbosaPro98/sites-e-sistemas" target="_blank" rel="noopener">Ver repositório →</a>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><div class="icone">🤖</div><span class="modo solo pixel">SOLO</span></div>
+        <div class="cat">Agentes · Automação</div>
+        <h3>Agentes com OpenBot</h3>
+        <p>Agentes de IA e fluxos de automação que executam tarefas repetitivas de ponta a ponta.</p>
+        <div class="chips"><span class="chip">Agentes de IA</span><span class="chip">Automação</span><span class="chip">OpenBot</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="experiencia">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="pixel">// 02 EXPERIÊNCIA</span>
+      <h2>Por onde passei</h2>
+    </div>
+    <div class="timeline">
+      <div class="item">
+        <div class="quando mono">Desde set/2026</div>
+        <h3>Sócio-fundador e desenvolvedor <span>· Waves Estúdio 3D</span></h3>
+        <p>Desenvolvimento do site e do sistema de vendas do estúdio: landing page, catálogo com estratégia de preços, carrinho de compras e páginas de produto, com atendimento direto pelo WhatsApp.</p>
+      </div>
+      <div class="item">
+        <div class="quando mono">Desde ago/2026</div>
+        <h3>Desenvolvedor de jogos, aplicativos e sites <span>· Autônomo</span></h3>
+        <p>Desenvolvimento com IA (Claude, Gemini e ChatGPT), além de agentes e automações com OpenBot.</p>
+      </div>
+      <div class="item">
+        <div class="quando mono">Em andamento</div>
+        <h3>Engenharia de Software <span>· Unijorge</span></h3>
+        <p>Projetos acadêmicos, como o aplicativo Finanças IA.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="pixel">// 03 STACK</span>
+      <h2>Ferramentas do inventário</h2>
+    </div>
+    <div class="stack">
+      <span class="chip">Claude</span>
+      <span class="chip">Gemini</span>
+      <span class="chip">ChatGPT</span>
+      <span class="chip">Engenharia reversa</span>
+      <span class="chip">Lua</span>
+      <span class="chip">Blender</span>
+      <span class="chip">HTML</span>
+      <span class="chip">CSS</span>
+      <span class="chip">JavaScript</span>
+      <span class="chip">TypeScript</span>
+      <span class="chip">Agentes de IA</span>
+      <span class="chip">Automação</span>
+      <span class="chip">Git &amp; GitHub</span>
+    </div>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="wrap">
+    <div class="contato">
+      <h2>Bora conversar?</h2>
+      <p>Aberto a projetos, ligas acadêmicas, estágios e colaborações.</p>
+      <div class="ctas">
+        <a href="https://github.com/Barbosapro98" target="_blank" rel="noopener" class="btn btn-primario">GitHub</a>
+        <a href="https://www.linkedin.com/in/pedro-barbosa-744025455" target="_blank" rel="noopener" class="btn btn-sec">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="mono">© 2026 Pedro Augusto Barbosa Oliveira · feito à mão e hospedado no GitHub Pages</footer>
+
+</body>
+</html>
