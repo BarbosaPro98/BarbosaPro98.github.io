@@ -98,6 +98,8 @@
   .chip{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--borda);color:var(--texto)}
   .card .link{font-size:14px;font-weight:700;color:var(--roxo-neon)}
   .card .link:hover{text-decoration:underline}
+  .card.destaque{grid-column:1/-1}
+  .card .links-row{display:flex;gap:18px;flex-wrap:wrap}
 
   /* EXPERIENCE */
   .timeline{border-left:2px solid var(--borda);margin-left:8px}
@@ -202,8 +204,8 @@
         <div class="card-top"><div class="icone">🛡️</div><span class="modo solo pixel">SOLO</span></div>
         <div class="cat">Modding · Engenharia reversa</div>
         <h3>Ready or Not</h3>
-        <p>Mod que faz o jogo reagir a cada escolha do jogador, com assets próprios modelados no Blender e lógica em Lua.</p>
-        <div class="chips"><span class="chip">Engenharia reversa</span><span class="chip">Lua</span><span class="chip">Blender</span></div>
+        <p>Mod que faz o jogo reagir a cada escolha do jogador, com assets obtidos por engenharia reversa.</p>
+        <div class="chips"><span class="chip">Engenharia reversa</span><span class="chip">Modding</span></div>
         <a class="link" href="https://youtu.be/ofqdoJtdiBM" target="_blank" rel="noopener">▶ Ver vídeo</a>
       </article>
 
@@ -225,6 +227,14 @@
         <a class="link" href="https://youtu.be/9tP1YWj6NwU" target="_blank" rel="noopener">▶ Ver vídeo</a>
       </article>
 
+      <article class="card destaque">
+        <div class="card-top"><div class="icone">🏥</div><span class="modo pixel">DESTAQUE</span></div>
+        <div class="cat">Sites &amp; sistemas · Automação</div>
+        <h3>Clínica Clive: sistema de captação de clientes</h3>
+        <p>Projeto criado para uma corrida da Faculdade de Medicina, integrado a uma clínica de estética. Um QR Code levava a uma landing page de cadastro; o back-end guardava os contatos e abria uma conversa no WhatsApp com um agente de automação que fazia a captação e a recepção dos clientes.</p>
+        <div class="chips"><span class="chip">Landing page</span><span class="chip">Back-end</span><span class="chip">QR Code</span><span class="chip">WhatsApp</span><span class="chip">Agente de automação</span></div>
+      </article>
+
       <article class="card">
         <div class="card-top"><div class="icone">💸</div><span class="modo pixel">EQUIPE</span></div>
         <div class="cat">Aplicativo · Faculdade</div>
@@ -239,7 +249,7 @@
         <h3>Waves Estúdio 3D</h3>
         <p>Loja online de um estúdio de impressão 3D: landing page responsiva, catálogo com preços, carrinho de compras e páginas de produto individuais.</p>
         <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">E-commerce</span></div>
-        <a class="link" href="https://github.com/BarbosaPro98/sites-e-sistemas" target="_blank" rel="noopener">Ver repositório →</a>
+        <div class="links-row"><a class="link" href="https://wavesstudio3d.netlify.app/" target="_blank" rel="noopener">Ver site →</a><a class="link" href="https://www.instagram.com/wavees.studio/" target="_blank" rel="noopener">Instagram →</a></div>
       </article>
 
       <article class="card">
@@ -263,7 +273,7 @@
       <div class="item">
         <div class="quando mono">Desde set/2026</div>
         <h3>Sócio-fundador e desenvolvedor <span>· Waves Estúdio 3D</span></h3>
-        <p>Desenvolvimento do site e do sistema de vendas do estúdio: landing page, catálogo com estratégia de preços, carrinho de compras e páginas de produto, com atendimento direto pelo WhatsApp.</p>
+        <p>Desenvolvimento do site próprio e do sistema de vendas do estúdio (wavesstudio3d.netlify.app): landing page, catálogo com estratégia de preços, carrinho de compras e páginas de produto, com atendimento direto pelo WhatsApp.</p>
       </div>
       <div class="item">
         <div class="quando mono">Desde ago/2026</div>
